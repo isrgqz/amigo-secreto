@@ -89,7 +89,7 @@ let generation=0;
 let active=null;
 let pending=null;
 function countLabel(n){
-  return n===1?'Este convite já foi visualizado 1 vez.':'Este convite já foi visualizado '+n+' vezes.';
+  return n===1?'Este segredo já foi visualizado 1 vez.':'Este segredo já foi visualizado '+n+' vezes.';
 }
 function setNotice(element,text,kind=''){
   element.textContent=text;
@@ -139,7 +139,7 @@ function showResult(d,r){
   const message=stringValue(d.m??d.recado??d.message);
   if(message){el('message').textContent=message;el('message').hidden=false;}
   if(stringValue(d.c)){el('code').textContent='SORTEIO '+stringValue(d.c);el('code').hidden=false;}
-  setNotice(el('resultNotice'),r.visualizacao===1?'Você revelou o convite!':countLabel(r.total),r.visualizacao===1?'':'seen');
+  setNotice(el('resultNotice'),r.visualizacao===1?'Você revelou o segredo!':countLabel(r.total),r.visualizacao===1?'':'seen');
   el('gate').hidden=true;
   el('status').hidden=true;
   el('result').hidden=false;
@@ -147,14 +147,14 @@ function showResult(d,r){
 async function check(context){
   if(!current(context))return;
   context.phase='checking';
-  setNotice(el('gateNotice'),'Consultando o registro do convite...');
+  setNotice(el('gateNotice'),'Consultando o registro do segredo...');
   setButton('Aguarde...',true);
   try{
     context.id=await inviteId(context.fragment);
     if(!current(context))return;
     const r=await apiCall(context.id,null);
     if(!current(context))return;
-    setNotice(el('gateNotice'),r.total===0?'Convite ainda não revelado!':countLabel(r.total),r.total===0?'':'seen');
+    setNotice(el('gateNotice'),r.total===0?'Segredo ainda não revelado!':countLabel(r.total),r.total===0?'':'seen');
     context.phase='ready';
     setButton('Revelar meu amigo secreto',false);
   }catch(e){
@@ -209,7 +209,7 @@ function render(){
     active=context;
     check(context);
   }catch(e){
-    el('status').textContent='Não conseguimos abrir este convite. Peça ao organizador que envie o link novamente.';
+    el('status').textContent='Não conseguimos abrir este segredo. Peça ao organizador que envie o link novamente.';
   }
 }
 render();window.addEventListener('hashchange',render);
