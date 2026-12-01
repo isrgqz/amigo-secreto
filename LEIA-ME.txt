@@ -1,0 +1,33 @@
+AMIGO SECRETO - RIO BONITO | NATAL 2026
+
+1. Crie uma conta no GitHub (somente o organizador precisa).
+2. Crie um repositorio PUBLICO chamado amigo-secreto em https://github.com/new.
+3. Abra index.html com um editor de texto. Na meta tag og:image, troque
+   SEU-USUARIO pelo login real do GitHub. Salve o arquivo.
+4. Envie index.html, organizador.html e previa.png para a raiz do repositorio.
+   No GitHub, Add file > Upload files > Commit changes.
+5. Settings > Pages > Build and deployment > Source > Deploy from a branch.
+   Selecione main e /(root), depois Save.
+6. Quando o GitHub mostrar o endereco publicado, abra:
+   https://SEU-USUARIO.github.io/amigo-secreto/organizador.html
+7. Faca o sorteio no AnotPad, ou use os links do sorteio que ja realizou.
+   Copie o link individual de cada participante e cole no organizador.
+   Clique em Gerar convite, depois Copiar mensagem ou Enviar pelo WhatsApp.
+   Selecione o contato correto, sempre em conversa privada.
+8. Antes do sorteio real, teste com nomes ficticios no celular e confira a previa.
+
+Arquivos:
+- index.html: pagina de revelacao imediata; compativel com o formato #as1.
+- organizador.html: conversor de links sem decodificar os resultados.
+- previa.png: imagem generica usada na previa do WhatsApp.
+
+IMPORTANTE: a pagina precisa estar publicamente acessivel para o WhatsApp gerar
+uma previa. A plataforma pode omitir ou guardar em cache a imagem da previa.
+Os resultados ficam no fragmento #as1 dos links e sao decodificados localmente.
+Nao inclua links reais ou listas de participantes no repositorio publico.
+A codificacao do AnotPad nao e criptografia; quem tem um link pode ler o resultado.
+A compatibilidade foi testada com a simulacao fornecida; versoes futuras podem
+mudar o formato. Valor e recado opcionais nao foram confirmados com um link real.
+Verifique esses campos se forem usados; inclua-os na mensagem do WhatsApp se necessario.
+
+Guia oficial: https://docs.github.com/pt/pages/quickstart

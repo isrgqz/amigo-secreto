@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12392b">
+<title>Amigo Secreto | Rio Bonito - Natal 2026</title>
+<meta name="description" content="O sorteio da família foi realizado. Abra seu convite para descobrir quem você tirou!">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Amigo Secreto • Natal 2026">
+<meta property="og:description" content="Rio Bonito | Seu amigo secreto já foi sorteado. Abra e descubra!">
+<!-- IMPORTANTE: substitua SEU-USUARIO pelo seu login do GitHub. -->
+<meta property="og:image" content="https://isrgqz.github.io/amigo-secreto/previa.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Convite de amigo secreto - Rio Bonito - Natal 2026">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:dark;--gold:#e9cc90;--paper:#fffaf0;--muted:#c8d8cc;--line:#b99b5e55;--bg:#102e24}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:22px 14px;background:radial-gradient(ellipse at 50% 0%,#28543e 0%,#12392b 45%,#0c261d 100%);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--paper)}
+main{width:min(100%,490px);position:relative;border:1px solid #b89b65;border-radius:26px;background:#102f25ee;box-shadow:0 20px 70px #0005;padding:clamp(24px,6vw,40px);text-align:center}
+main:before{content:"";position:absolute;inset:7px;border:1px solid #b99b5e33;border-radius:20px;pointer-events:none}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.25em;font-weight:700;color:var(--gold);margin:0 0 14px}
+.gift{display:block;margin:0 auto 16px;width:62px;height:62px;color:var(--gold)}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,9vw,45px);font-weight:400;line-height:1.08;margin:0 0 10px;letter-spacing:-.035em}
+.event{margin:0;font-size:15px;color:var(--muted);overflow-wrap:anywhere}.rule{height:1px;margin:26px 0;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.hello{font-size:20px;font-weight:600;margin:0 0 22px;overflow-wrap:anywhere}.intro{font-size:17px;color:var(--muted);margin:0 0 8px}
+.name{font-family:Georgia,'Times New Roman',serif;line-height:1.12;font-size:clamp(38px,11vw,58px);font-weight:700;color:var(--gold);margin:0 0 16px;overflow-wrap:anywhere}
+.secret{color:var(--muted);font-size:15px;margin:0}.details{display:grid;gap:12px;text-align:left;margin:0;padding:0;list-style:none;font-size:16px}.details li{display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:center}.details .symbol{color:var(--gold);font-size:20px;text-align:center}.details .caption{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:3px}.details strong{font-weight:600;overflow-wrap:anywhere}.message{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--paper);font-size:15px;line-height:1.6}.code{font-size:11px;color:#bac9be;letter-spacing:.12em;margin:24px 0 0}.status{font-size:17px;line-height:1.6;color:var(--muted);margin:0}.footer{font-size:12px;letter-spacing:.14em;color:var(--gold);margin:23px 0 0;text-transform:uppercase} [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Natal em família • 2026</p>
+<svg class="gift" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="28" width="40" height="30" rx="3"/><rect x="8" y="19" width="48" height="11" rx="2"/><path d="M32 20v38M32 19C14 19 14 3 24 7c6 2 8 12 8 12Zm0 0C50 19 50 3 40 7c-6 2-8 12-8 12Z"/><path d="M7 6v5m-2.5-2.5h5m46-1v5m-2.5-2.5h5"/></svg>
+<h1>Amigo Secreto</h1>
+<p id="event" class="event">Rio Bonito • Natal 2026</p>
+<div class="rule"></div>
+<section id="result" hidden aria-live="polite">
+<p class="hello" id="hello"></p>
+<p class="intro">Seu amigo secreto é:</p>
+<p class="name" id="name"></p>
+<p class="secret">Guarde esse segredo! 🤫</p>
+<div id="extra" hidden><div class="rule"></div><ul class="details" id="details"></ul></div>
+<p id="message" class="message" hidden></p>
+<p class="code" id="code" hidden></p>
+</section>
+<p id="status" class="status">Abra o link individual que você recebeu para descobrir seu amigo secreto.</p>
+<p class="footer">Boas festas!</p>
+</main>
+<script>
+'use strict';
+
+
+function decodeAs1(fragment){
+  const match=/^#as1\.([A-Za-z0-9_-]+)$/.exec(fragment);
+  if(!match||match[1].length>24000) throw new Error('Formato invalido');
+  const encoded=match[1].replace(/-/g,'+').replace(/_/g,'/');
+  const raw=atob(encoded+'='.repeat((4-encoded.length%4)%4));
+  const key=new TextEncoder().encode('anotpad-amigo-secreto');
+  const bytes=Uint8Array.from(raw,(c,i)=>c.charCodeAt(0)^key[i%key.length]);
+  const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  if(!data||data.v!==1||typeof data.n!=='string'||!data.n.trim()||typeof data.a!=='string'||!data.a.trim()) throw new Error('Dados invalidos');
+  return data;
+}
+const el=id=>document.getElementById(id);
+function stringValue(value){return typeof value==='string'?value.trim():typeof value==='number'&&Number.isFinite(value)?String(value):'';}
+function dateLabel(value){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value);if(!m)return value;const d=new Date(+m[1],+m[2]-1,+m[3]);return new Intl.DateTimeFormat('pt-BR',{dateStyle:'long'}).format(d);}
+function addDetail(symbol,label,value){if(!value)return;const li=document.createElement('li'),ic=document.createElement('span'),body=document.createElement('div'),cap=document.createElement('span'),text=document.createElement('strong');ic.className='symbol';ic.textContent=symbol;ic.setAttribute('aria-hidden','true');cap.className='caption';cap.textContent=label;text.textContent=value;body.append(cap,text);li.append(ic,body);el('details').append(li);el('extra').hidden=false;}
+function render(){
+  el('result').hidden=true;el('status').hidden=false;el('status').textContent='Abra o link individual que você recebeu para descobrir seu amigo secreto.';
+  el('event').textContent='Rio Bonito • Natal 2026';el('details').replaceChildren();el('extra').hidden=true;el('message').hidden=true;el('code').hidden=true;
+  if(!location.hash)return;
+  try{
+    const d=decodeAs1(location.hash);
+    if(stringValue(d.e))el('event').textContent=stringValue(d.e);
+    el('hello').textContent='Olá, '+d.n.trim()+'!';el('name').textContent=d.a.trim();
+    addDetail('✧','Data da troca',dateLabel(stringValue(d.d)));
+    addDetail('⌂','Local',stringValue(d.l));
+    // Campos de valor e recado sao opcionais; chaves nao confirmadas sao omitidas.
+    addDetail('✦','Valor do presente',stringValue(d.p??d.valor??d.value??d.budget));
+    const message=stringValue(d.m??d.recado??d.message);if(message){el('message').textContent=message;el('message').hidden=false;}
+    if(stringValue(d.c)){el('code').textContent='SORTEIO '+stringValue(d.c);el('code').hidden=false;}
+    el('status').hidden=true;el('result').hidden=false;
+  }catch(e){el('status').textContent='Não conseguimos abrir este convite. Peça ao organizador que envie o link novamente.';}
+}
+render();window.addEventListener('hashchange',render);
+</script>
+</body>
+</html>
